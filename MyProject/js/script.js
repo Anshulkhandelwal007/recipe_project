@@ -37,36 +37,58 @@ function loadFeaturedRecipes() {
 // Function to display individual recipe page
 function displayRecipe(recipeData) {
     const recipeSection = document.getElementById('recipe');
-    // Replace this with the actual recipe data from your backend or JSON file
+    recipeSection.textContent = '';
 
-    // Example data for illustration purposes
-    const recipeHTML = `
-        <h2>${recipeData.title}</h2>
-        <div class="recipe-details">
-            <p>Preparation Time: ${recipeData.prepTime}</p>
-            <p>Cook Time: ${recipeData.cookTime}</p>
-            <p>Total Time: ${recipeData.totalTime}</p>
-            <p>Serving Size: ${recipeData.servingSize}</p>
-        </div>
-        <div class="recipe-ingredients">
-            <h3>Ingredients</h3>
-            <ul>
-                ${recipeData.ingredients.map(ingredient => `<li>${ingredient}</li>`).join('')}
-            </ul>
-        </div>
-        <div class="recipe-instructions">
-            <h3>Instructions</h3>
-            <ol>
-                ${recipeData.instructions.map(instruction => `<li>${instruction}</li>`).join('')}
-            </ol>
-        </div>
-        <button class="print-button" onclick="window.print()">Print Recipe</button>
-        <div class="social-media-buttons">
-            <!-- Add social media sharing buttons here -->
-        </div>
-    `;
+    const title = document.createElement('h2');
+    title.textContent = recipeData.title;
+    recipeSection.appendChild(title);
 
-    recipeSection.innerHTML = recipeHTML;
+    const details = document.createElement('div');
+    details.className = 'recipe-details';
+    ['Preparation Time', 'Cook Time', 'Total Time', 'Serving Size'].forEach((label, i) => {
+        const p = document.createElement('p');
+        p.textContent = label + ': ' + [recipeData.prepTime, recipeData.cookTime, recipeData.totalTime, recipeData.servingSize][i];
+        details.appendChild(p);
+    });
+    recipeSection.appendChild(details);
+
+    const ingredientsDiv = document.createElement('div');
+    ingredientsDiv.className = 'recipe-ingredients';
+    const ingredientsHeading = document.createElement('h3');
+    ingredientsHeading.textContent = 'Ingredients';
+    ingredientsDiv.appendChild(ingredientsHeading);
+    const ingredientsList = document.createElement('ul');
+    recipeData.ingredients.forEach(ingredient => {
+        const li = document.createElement('li');
+        li.textContent = ingredient;
+        ingredientsList.appendChild(li);
+    });
+    ingredientsDiv.appendChild(ingredientsList);
+    recipeSection.appendChild(ingredientsDiv);
+
+    const instructionsDiv = document.createElement('div');
+    instructionsDiv.className = 'recipe-instructions';
+    const instructionsHeading = document.createElement('h3');
+    instructionsHeading.textContent = 'Instructions';
+    instructionsDiv.appendChild(instructionsHeading);
+    const instructionsList = document.createElement('ol');
+    recipeData.instructions.forEach(instruction => {
+        const li = document.createElement('li');
+        li.textContent = instruction;
+        instructionsList.appendChild(li);
+    });
+    instructionsDiv.appendChild(instructionsList);
+    recipeSection.appendChild(instructionsDiv);
+
+    const printButton = document.createElement('button');
+    printButton.className = 'print-button';
+    printButton.textContent = 'Print Recipe';
+    printButton.addEventListener('click', () => window.print());
+    recipeSection.appendChild(printButton);
+
+    const socialDiv = document.createElement('div');
+    socialDiv.className = 'social-media-buttons';
+    recipeSection.appendChild(socialDiv);
 }
 
 // Example usage:
