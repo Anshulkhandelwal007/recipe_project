@@ -1,13 +1,5 @@
-/* Reset some default styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-}
+/* Import shared reset and base styles */
+@import url('css/base.css');
 
 nav {
   background-color: #e1dcdc;

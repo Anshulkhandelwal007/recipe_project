@@ -14,63 +14,19 @@ function loadFeaturedRecipes() {
         { title: 'Recipe 2', image: 'images/recipe6.png', description: 'This is recipe 6.' },
     ];
 
-    featuredRecipesData.forEach((recipe) => {
-        const recipeCard = document.createElement('div');
-        recipeCard.classList.add('recipe-card');
-
-        const recipeImage = document.createElement('img');
-        recipeImage.src = recipe.image;
-        recipeCard.appendChild(recipeImage);
-
-        const recipeTitle = document.createElement('h3');
-        recipeTitle.textContent = recipe.title;
-        recipeCard.appendChild(recipeTitle);
-
-        const recipeDescription = document.createElement('p');
-        recipeDescription.textContent = recipe.description;
-        recipeCard.appendChild(recipeDescription);
-
-        featuredRecipesSection.appendChild(recipeCard);
+    featuredRecipesData.forEach(function (recipe) {
+        featuredRecipesSection.appendChild(createRecipeCard(recipe));
     });
 }
 
 // Function to display individual recipe page
 function displayRecipe(recipeData) {
     const recipeSection = document.getElementById('recipe');
-    // Replace this with the actual recipe data from your backend or JSON file
-
-    // Example data for illustration purposes
-    const recipeHTML = `
-        <h2>${recipeData.title}</h2>
-        <div class="recipe-details">
-            <p>Preparation Time: ${recipeData.prepTime}</p>
-            <p>Cook Time: ${recipeData.cookTime}</p>
-            <p>Total Time: ${recipeData.totalTime}</p>
-            <p>Serving Size: ${recipeData.servingSize}</p>
-        </div>
-        <div class="recipe-ingredients">
-            <h3>Ingredients</h3>
-            <ul>
-                ${recipeData.ingredients.map(ingredient => `<li>${ingredient}</li>`).join('')}
-            </ul>
-        </div>
-        <div class="recipe-instructions">
-            <h3>Instructions</h3>
-            <ol>
-                ${recipeData.instructions.map(instruction => `<li>${instruction}</li>`).join('')}
-            </ol>
-        </div>
-        <button class="print-button" onclick="window.print()">Print Recipe</button>
-        <div class="social-media-buttons">
-            <!-- Add social media sharing buttons here -->
-        </div>
-    `;
-
-    recipeSection.innerHTML = recipeHTML;
+    recipeSection.innerHTML = buildRecipeDetailHTML(recipeData);
 }
 
 // Example usage:
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
     // Load featured recipes on page load
     loadFeaturedRecipes();
 
@@ -87,8 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Display example recipe on click (Replace with actual data when integrated with backend)
     const recipeCards = document.querySelectorAll('.recipe-card');
-    recipeCards.forEach(card => {
-        card.addEventListener('click', () => {
+    recipeCards.forEach(function (card) {
+        card.addEventListener('click', function () {
             displayRecipe(exampleRecipeData);
         });
     });
